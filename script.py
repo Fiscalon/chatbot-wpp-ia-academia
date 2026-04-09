@@ -3,7 +3,7 @@ import json, os
 from google import genai
 
 # gemini beta
-client = genai.Client(api_key="chave-api-gemini")
+client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY", "chave-api-gemini"))
 
 app = Flask(__name__)
 DB_FILE = "db.json"
