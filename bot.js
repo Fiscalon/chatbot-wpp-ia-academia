@@ -1,8 +1,29 @@
 const { Client } = require('whatsapp-web.js');
 const qrcode = require('qrcode-terminal');
 const axios = require('axios');
+const { execSync } = require('child_process');
 
-const client = new Client();
+let chromiumPath;
+try {
+    chromiumPath = execSync('which chromium').toString().trim();
+} catch (e) {
+    chromiumPath = undefined;
+}
+
+const client = new Client({
+    puppeteer: {
+        executablePath: chromiumPath,
+        args: [
+            '--no-sandbox',
+            '--disable-setuid-sandbox',
+            '--disable-dev-shm-usage',
+            '--disable-accelerated-2d-canvas',
+            '--no-first-run',
+            '--no-zygote',
+            '--disable-gpu'
+        ]
+    }
+});
 
 const mensagensProcessadas = new Set();
 
